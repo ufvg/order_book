@@ -55,7 +55,7 @@ class OrderBook:
             self.asks_levels[price].append(order)
 
     def cancel_order(self, order_id):
-        #Cancel order (lazy deletion)
+        #Cancel order 
         if order_id not in self.orders:
             return None
         order = self.orders[order_id]
@@ -64,7 +64,7 @@ class OrderBook:
         return order
 
     def modify_order(self, order_id, new_price, new_quantity):
-        #Modify existing order (cancel and replace)
+        #Modify existing order 
         if order_id not in self.orders:
             return None
         old_order = self.orders[order_id]
@@ -72,7 +72,7 @@ class OrderBook:
         self.add_order(order_id, old_order.trader_id, old_order.side, new_price, new_quantity)
 
     def get_best_bid(self):
-        #Get highest bid price (with lazy cleanup)
+        #Get highest bid price 
         while self.bids_heap:
             best_price = -self.bids_heap[0]
             level = self.bids_levels[best_price]
@@ -84,7 +84,7 @@ class OrderBook:
         return None
 
     def get_best_ask(self):
-        #Get lowest ask price (with lazy cleanup)
+        #Get lowest ask price 
         while self.asks_heap:
             best_price = self.asks_heap[0]
             level = self.asks_levels[best_price]
@@ -150,7 +150,7 @@ class OrderBook:
         return new_trades
 
     def add_limit_order(self, order_id, trader_id, side, price, quantity):
-        #Add limit order (match what crosses, rest goes in book)
+        #Add limit order 
         new_trades = []
         remaining = quantity
 
@@ -176,7 +176,7 @@ class OrderBook:
                 trade = Trade(best_price, fill_qty, order_id, order.order_id, time.time())
                 self.trades.append(trade)
                 new_trades.append(trade)
-        else:  # ask side - try to match with bids
+        else:  # ask side 
             while remaining > 0 and self.bids_heap and -self.bids_heap[0] >= price:
                 best_price = -self.bids_heap[0]
                 level = self.bids_levels[best_price]
@@ -708,4 +708,5 @@ class OrderBookGUI:
 if __name__ == "__main__":
     root = tk.Tk()
     app = OrderBookGUI(root)
+
     root.mainloop()
